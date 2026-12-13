@@ -7,7 +7,10 @@ import {
 } from "@/data/catalog";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const supabaseAnonKey =
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
 
 export function isSupabaseConfigured(): boolean {
   return Boolean(
@@ -71,7 +74,21 @@ export async function fetchCatalogProducts(): Promise<{
       return { products: ALL_PRODUCTS, source: "local" };
     }
 
-    const hydrated = (data as ProductRecord[]).map(hydrateProductRecord);
+    const shapePriority: Record<string, number> = {
+      stanley: 0,
+      home: 1,
+      kids: 2,
+      gym: 3,
+      teacup: 4,
+    };
+
+    const hydrated = (data as ProductRecord[])
+      .map(hydrateProductRecord)
+      .sort(
+        (a, b) =>
+          (shapePriority[a.bottle_shape] ?? 9) -
+            (shapePriority[b.bottle_shape] ?? 9) || a.id.localeCompare(b.id)
+      );
     return { products: hydrated, source: "supabase" };
   } catch {
     return { products: ALL_PRODUCTS, source: "local" };

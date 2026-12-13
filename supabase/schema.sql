@@ -72,8 +72,13 @@ create index if not exists idx_contact_messages_created_at
   on public.contact_messages (created_at desc);
 
 -- ----------------------------------------------------------------------------
--- Row Level Security (RLS) Policies
+-- Table Grants & Row Level Security (RLS) Policies
 -- ----------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select on public.products to anon, authenticated;
+grant insert on public.orders to anon, authenticated;
+grant insert on public.contact_messages to anon, authenticated;
+
 alter table public.products enable row level security;
 alter table public.orders enable row level security;
 alter table public.contact_messages enable row level security;
