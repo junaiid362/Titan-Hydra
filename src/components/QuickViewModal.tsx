@@ -75,7 +75,7 @@ export default function QuickViewModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0B0C]/80 p-4 backdrop-blur-xl"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#08080A]/80 p-4 backdrop-blur-xl"
           role="dialog"
           aria-modal="true"
           aria-labelledby="quick-view-title"
@@ -86,20 +86,20 @@ export default function QuickViewModal({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="glass-surface-strong relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[2rem] bg-[#101012]/90"
+            className="glass-surface-strong relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[2rem] bg-[#0E0E11]/92"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close quick view"
-              className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#F5F2EB]/15 bg-[#0B0B0C]/70 text-[#F5F2EB]/75 backdrop-blur-md transition-colors hover:border-[#D4A853] hover:text-[#F5F2EB]"
+              className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#08080A]/75 text-white/75 backdrop-blur-md transition-colors hover:border-white hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="grid grid-cols-1 md:grid-cols-12">
               <div className="relative flex flex-col items-center justify-center bg-[#101012] p-6 md:col-span-5">
-                <div className="overflow-hidden rounded-2xl border border-[#F5F2EB]/[0.08]">
+                <div className="overflow-hidden rounded-2xl border border-white/[0.08]">
                   <BottlePreview
                     shape={product.bottle_shape}
                     color={selectedColor}
@@ -107,21 +107,21 @@ export default function QuickViewModal({
                   />
                 </div>
 
-                <div className="glass-surface mt-3 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-[#F5F2EB]/75">
+                <div className="glass-surface mt-3 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-white/75">
                   <span
-                    className="h-3 w-3 rounded-full border border-[#F5F2EB]/40"
+                    className="h-3 w-3 rounded-full border border-white/40"
                     style={{ backgroundColor: colorMeta.hex }}
                   />
                   <span>{colorMeta.name}</span>
-                  <span className="text-[#F5F2EB]/25">•</span>
-                  <span className="text-[#D4A853]">{product.capacity}</span>
+                  <span className="text-white/25">•</span>
+                  <span className="text-white">{product.capacity}</span>
                 </div>
               </div>
 
               <div className="flex flex-col justify-between p-6 sm:p-7 md:col-span-7">
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-[#F5F2EB]/45">
-                    <span className="font-semibold tracking-wider text-[#D4A853] uppercase">
+                  <div className="flex items-center gap-2 text-xs text-white/45">
+                    <span className="font-semibold tracking-wider text-[#E62429] uppercase">
                       {product.category}
                     </span>
                     <span>•</span>
@@ -130,14 +130,14 @@ export default function QuickViewModal({
 
                   <h2
                     id="quick-view-title"
-                    className="font-display mt-2 pr-8 text-2xl font-bold tracking-tight text-[#F5F2EB]"
+                    className="font-display mt-2 pr-8 text-2xl font-bold tracking-tight text-white"
                   >
                     {product.name}
                   </h2>
 
-                  <div className="mt-2.5 flex items-center gap-2 text-xs text-[#F5F2EB]/55">
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#F5F2EB]">
-                      <Star className="h-3.5 w-3.5 fill-[#D4A853] text-[#D4A853]" />
+                  <div className="mt-2.5 flex items-center gap-2 text-xs text-white/55">
+                    <span className="inline-flex items-center gap-1 font-semibold text-white">
+                      <Star className="h-3.5 w-3.5 fill-[#E62429] text-[#E62429]" />
                       {product.rating.toFixed(1)}
                     </span>
                     <span>({product.reviews_count} reviews)</span>
@@ -146,24 +146,24 @@ export default function QuickViewModal({
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-baseline gap-3">
-                    <span className="font-display text-3xl font-bold text-[#F5F2EB] tabular-nums">
+                    <span className="font-display text-3xl font-bold text-white tabular-nums">
                       Rs. {product.price}
                     </span>
-                    <span className="rounded-full border border-[#D4A853]/35 bg-[#D4A853]/12 px-3 py-1 text-xs font-medium text-[#D4A853]">
+                    <span className="rounded-full border border-[#E62429]/45 bg-[#E62429]/15 px-3 py-1 text-xs font-medium text-white">
                       {product.is_tea_cup
                         ? "Complimentary (Rs. 0) w/ any bottle"
                         : "+ Complimentary Tea Cup"}
                     </span>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[#F5F2EB]/62">
+                  <p className="mt-4 text-sm leading-relaxed text-white/62">
                     {product.description}
                   </p>
 
                   <div className="mt-5">
-                    <p className="text-xs font-medium text-[#F5F2EB]/50">
+                    <p className="text-xs font-medium text-white/50">
                       Finish:{" "}
-                      <span className="font-semibold text-[#F5F2EB]">
+                      <span className="font-semibold text-white">
                         {colorMeta.name}
                       </span>
                     </p>
@@ -183,12 +183,12 @@ export default function QuickViewModal({
                             aria-checked={active}
                             className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-all ${
                               active
-                                ? "border-[#D4A853] bg-[#D4A853]/14 text-[#F5F2EB]"
-                                : "border-[#F5F2EB]/12 bg-[#F5F2EB]/[0.04] text-[#F5F2EB]/60 hover:border-[#F5F2EB]/30 hover:text-[#F5F2EB]"
+                                ? "border-white bg-white text-[#08080A] font-semibold"
+                                : "border-white/12 bg-white/[0.04] text-white/65 hover:border-white/35 hover:text-white"
                             }`}
                           >
                             <span
-                              className="h-3.5 w-3.5 rounded-full border border-[#F5F2EB]/30"
+                              className="h-3.5 w-3.5 rounded-full border border-white/30"
                               style={{ backgroundColor: c.hex }}
                             />
                             {c.name}
@@ -202,34 +202,34 @@ export default function QuickViewModal({
                     {product.features.map((feat) => (
                       <li
                         key={feat}
-                        className="flex items-center gap-2 text-xs text-[#F5F2EB]/65"
+                        className="flex items-center gap-2 text-xs text-white/65"
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#D4A853]" />
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#E62429]" />
                         <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-6 space-y-2.5 border-t border-[#F5F2EB]/[0.08] pt-5">
+                <div className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-5">
                   <div className="flex items-center gap-3">
-                    <div className="flex items-center rounded-full border border-[#F5F2EB]/15 bg-[#F5F2EB]/[0.04]">
+                    <div className="flex items-center rounded-full border border-white/15 bg-white/[0.04]">
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                         aria-label="Decrease quantity"
-                        className="p-2.5 text-[#F5F2EB]/60 hover:text-[#F5F2EB]"
+                        className="p-2.5 text-white/60 hover:text-white"
                       >
                         <Minus className="h-4 w-4" />
                       </button>
-                      <span className="w-8 text-center text-sm font-semibold text-[#F5F2EB] tabular-nums">
+                      <span className="w-8 text-center text-sm font-semibold text-white tabular-nums">
                         {quantity}
                       </span>
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => Math.min(20, q + 1))}
                         aria-label="Increase quantity"
-                        className="p-2.5 text-[#F5F2EB]/60 hover:text-[#F5F2EB]"
+                        className="p-2.5 text-white/60 hover:text-white"
                       >
                         <Plus className="h-4 w-4" />
                       </button>
@@ -244,7 +244,7 @@ export default function QuickViewModal({
                         onClose();
                         setIsCartOpen(true);
                       }}
-                      className="font-display flex flex-1 items-center justify-center gap-2 rounded-full bg-[#D4A853] px-5 py-3 text-xs font-bold tracking-[0.12em] text-[#0B0B0C] uppercase transition-colors hover:bg-[#E2BA68]"
+                      className="font-display flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-bold tracking-[0.12em] text-[#08080A] uppercase transition-colors hover:bg-[#E62429] hover:text-white"
                     >
                       <ShoppingBag className="h-4 w-4" />
                       Add to Bag — Rs. {product.price * quantity}
@@ -259,20 +259,20 @@ export default function QuickViewModal({
                         onClose();
                         setIsCartOpen(true);
                       }}
-                      className="glass-gold font-display flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-xs font-bold tracking-wider text-[#D4A853] uppercase hover:bg-[#D4A853] hover:text-[#0B0B0C]"
+                      className="glass-accent font-display flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-xs font-bold tracking-wider text-white uppercase hover:bg-[#E62429]"
                     >
                       <Gift className="h-4 w-4" />
                       Claim as Complimentary Tea Cup (Rs. 0)
                     </button>
                   )}
 
-                  <div className="flex items-center justify-between pt-1 text-[11px] text-[#F5F2EB]/45">
+                  <div className="flex items-center justify-between pt-1 text-[11px] text-white/45">
                     <span className="inline-flex items-center gap-1.5">
-                      <Truck className="h-3.5 w-3.5 text-[#D4A853]" />
+                      <Truck className="h-3.5 w-3.5 text-[#E62429]" />
                       Cash on Delivery
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#D4A853]" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#E62429]" />
                       Official TITAN HYDRA
                     </span>
                   </div>

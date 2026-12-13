@@ -27,15 +27,15 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="relative min-h-screen bg-[#0B0B0C] text-[#F5F2EB] antialiased selection:bg-[#D4A853] selection:text-[#0B0B0C]">
-        {/* Architectural Showroom Warm Ambient Light Behind Frosted Glass Layers */}
+      <body className="relative min-h-screen bg-[#08080A] text-white antialiased selection:bg-[#E62429] selection:text-white">
+        {/* Cinematic Architectural Showroom Light Behind Smoked Frosted Glass */}
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
         >
-          <div className="absolute -top-44 left-[14%] h-[580px] w-[580px] rounded-full bg-[#D4A853]/[0.12] blur-[160px]" />
-          <div className="absolute top-[34%] -right-32 h-[540px] w-[540px] rounded-full bg-[#F5F2EB]/[0.075] blur-[155px]" />
-          <div className="absolute bottom-[-130px] left-[22%] h-[520px] w-[520px] rounded-full bg-[#D4A853]/[0.09] blur-[160px]" />
+          <div className="absolute -top-48 left-[10%] h-[580px] w-[580px] rounded-full bg-[#E62429]/[0.14] blur-[165px]" />
+          <div className="absolute top-[30%] -right-32 h-[560px] w-[560px] rounded-full bg-white/[0.08] blur-[160px]" />
+          <div className="absolute bottom-[-140px] left-[24%] h-[520px] w-[520px] rounded-full bg-[#E62429]/[0.1] blur-[165px]" />
         </div>
 
         <CartProvider>{children}</CartProvider>

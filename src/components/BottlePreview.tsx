@@ -33,11 +33,11 @@ export function getBottleImageSrc(
 }
 
 /**
- * Refined Brushed-Gold & Ivory brand monogram crest for header/footer identity.
+ * Precision Monochrome + Signature Crimson Brand Monogram Crest
  */
 export function TitanHydraCrest({
-  crestFill = "#D4A853",
-  crestStroke = "#F5F2EB",
+  crestFill = "#E62429",
+  crestStroke = "#FFFFFF",
   cx = 40,
   cy = 32,
   scale = 1,
@@ -54,25 +54,25 @@ export function TitanHydraCrest({
     <g transform={`translate(${cx}, ${cy}) scale(${scale})`}>
       <path
         d="M 0 -22 L 18 -12 L 14 7 L 0 20 L -14 7 L -18 -12 Z"
-        fill="none"
+        fill={crestFill}
+        fillOpacity="0.16"
         stroke={crestFill}
-        strokeWidth="2.1"
+        strokeWidth="2.2"
         strokeLinejoin="round"
       />
       <path
         d="M 0 -16 L 12.5 -9 L 9.5 4.5 L 0 13.5 L -9.5 4.5 L -12.5 -9 Z"
-        fill={crestFill}
-        fillOpacity="0.14"
+        fill="none"
         stroke={crestStroke}
         strokeWidth="1.2"
-        strokeOpacity="0.65"
+        strokeOpacity="0.55"
         strokeLinejoin="round"
       />
       <text
         x="0"
         y="4"
         textAnchor="middle"
-        fill="#F5F2EB"
+        fill="#FFFFFF"
         fontFamily="var(--font-display), sans-serif"
         fontSize="11.5"
         fontWeight="700"

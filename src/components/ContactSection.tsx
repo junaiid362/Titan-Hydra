@@ -78,55 +78,56 @@ export default function ContactSection() {
           {/* Showroom Contact Card */}
           <div className="glass-surface flex flex-col justify-between rounded-3xl p-7 sm:p-9 lg:col-span-5">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#D4A853]/35 bg-[#D4A853]/12 px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#D4A853] uppercase">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-white/80 uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#E62429]" />
                 Flagship Concierge
               </span>
-              <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-[#F5F2EB]">
+              <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-white">
                 Contact Labour Bottles
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#F5F2EB]/60">
+              <p className="mt-2.5 text-sm leading-relaxed text-white/60">
                 Inquiries about bulk orders, custom TITAN HYDRA team finishes,
                 or Cash on Delivery orders? Reach our desk directly.
               </p>
 
               <div className="mt-8 space-y-3.5">
-                <div className="flex items-center gap-4 rounded-2xl border border-[#F5F2EB]/[0.09] bg-[#F5F2EB]/[0.03] p-4 backdrop-blur-md">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D4A853]/35 bg-[#D4A853]/12 text-[#D4A853]">
+                <div className="flex items-center gap-4 rounded-2xl border border-white/[0.09] bg-white/[0.03] p-4 backdrop-blur-md">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-[#E62429]">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>
-                    <span className="block text-[11px] font-medium tracking-wider text-[#F5F2EB]/45 uppercase">
+                    <span className="block text-[11px] font-medium tracking-wider text-white/45 uppercase">
                       Official Phone
                     </span>
-                    <p className="font-display text-xl font-bold tracking-widest text-[#F5F2EB]">
+                    <p className="font-display text-xl font-bold tracking-widest text-white">
                       0000
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 rounded-2xl border border-[#F5F2EB]/[0.09] bg-[#F5F2EB]/[0.03] p-4 backdrop-blur-md">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F5F2EB]/15 bg-[#F5F2EB]/[0.06] text-[#F5F2EB]">
+                <div className="flex items-center gap-4 rounded-2xl border border-white/[0.09] bg-white/[0.03] p-4 backdrop-blur-md">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-white">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <span className="block text-[11px] font-medium tracking-wider text-[#F5F2EB]/45 uppercase">
+                    <span className="block text-[11px] font-medium tracking-wider text-white/45 uppercase">
                       Store Address
                     </span>
-                    <p className="font-display text-xl font-bold tracking-widest text-[#F5F2EB]">
+                    <p className="font-display text-xl font-bold tracking-widest text-white">
                       XYZ
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 rounded-2xl border border-[#F5F2EB]/[0.09] bg-[#F5F2EB]/[0.03] p-4 backdrop-blur-md">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F5F2EB]/15 bg-[#F5F2EB]/[0.06] text-[#F5F2EB]/80">
+                <div className="flex items-center gap-4 rounded-2xl border border-white/[0.09] bg-white/[0.03] p-4 backdrop-blur-md">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-white/80">
                     <Clock className="h-5 w-5" />
                   </div>
                   <div>
-                    <span className="block text-[11px] font-medium tracking-wider text-[#F5F2EB]/45 uppercase">
+                    <span className="block text-[11px] font-medium tracking-wider text-white/45 uppercase">
                       Showroom Hours
                     </span>
-                    <p className="text-sm font-semibold text-[#F5F2EB]">
+                    <p className="text-sm font-semibold text-white">
                       Daily • 9:00 AM – 10:00 PM
                     </p>
                   </div>
@@ -137,11 +138,11 @@ export default function ContactSection() {
 
           {/* Contact Form */}
           <div className="glass-surface rounded-3xl p-7 sm:p-9 lg:col-span-7">
-            <h3 className="font-display text-2xl font-bold tracking-tight text-[#F5F2EB]">
+            <h3 className="font-display text-2xl font-bold tracking-tight text-white">
               Send an Inquiry
             </h3>
-            <p className="mt-1.5 text-sm text-[#F5F2EB]/55">
-              Every message is saved directly to our customer care log.
+            <p className="mt-1.5 text-sm text-white/55">
+              Every message is saved directly to our customer care database.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-7 space-y-4">
@@ -149,7 +150,7 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 block text-xs font-medium tracking-wide text-[#F5F2EB]/65"
+                    className="mb-1.5 block text-xs font-medium tracking-wide text-white/65"
                   >
                     Your Name
                   </label>
@@ -160,16 +161,16 @@ export default function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Full name"
-                    className="w-full rounded-xl border border-[#F5F2EB]/14 bg-[#F5F2EB]/[0.04] px-4 py-3 text-sm text-[#F5F2EB] placeholder-[#F5F2EB]/30 backdrop-blur-md transition-colors focus:border-[#D4A853] focus:bg-[#F5F2EB]/[0.06] focus:outline-none"
+                    className="w-full rounded-xl border border-white/14 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-white/30 backdrop-blur-md transition-colors focus:border-white/55 focus:bg-white/[0.06] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 flex items-center gap-1.5 text-xs font-medium tracking-wide text-[#F5F2EB]/65"
+                    className="mb-1.5 flex items-center gap-1.5 text-xs font-medium tracking-wide text-white/65"
                   >
-                    <Mail className="h-3.5 w-3.5 text-[#D4A853]" />
+                    <Mail className="h-3.5 w-3.5 text-[#E62429]" />
                     Email Address
                   </label>
                   <input
@@ -179,7 +180,7 @@ export default function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-[#F5F2EB]/14 bg-[#F5F2EB]/[0.04] px-4 py-3 text-sm text-[#F5F2EB] placeholder-[#F5F2EB]/30 backdrop-blur-md transition-colors focus:border-[#D4A853] focus:bg-[#F5F2EB]/[0.06] focus:outline-none"
+                    className="w-full rounded-xl border border-white/14 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-white/30 backdrop-blur-md transition-colors focus:border-white/55 focus:bg-white/[0.06] focus:outline-none"
                   />
                 </div>
               </div>
@@ -187,9 +188,9 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 flex items-center gap-1.5 text-xs font-medium tracking-wide text-[#F5F2EB]/65"
+                  className="mb-1.5 flex items-center gap-1.5 text-xs font-medium tracking-wide text-white/65"
                 >
-                  <MessageSquare className="h-3.5 w-3.5 text-[#D4A853]" />
+                  <MessageSquare className="h-3.5 w-3.5 text-[#E62429]" />
                   Message
                 </label>
                 <textarea
@@ -199,7 +200,7 @@ export default function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell us about your order or inquiry..."
-                  className="w-full resize-none rounded-xl border border-[#F5F2EB]/14 bg-[#F5F2EB]/[0.04] px-4 py-3 text-sm text-[#F5F2EB] placeholder-[#F5F2EB]/30 backdrop-blur-md transition-colors focus:border-[#D4A853] focus:bg-[#F5F2EB]/[0.06] focus:outline-none"
+                  className="w-full resize-none rounded-xl border border-white/14 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-white/30 backdrop-blur-md transition-colors focus:border-white/55 focus:bg-white/[0.06] focus:outline-none"
                 />
               </div>
 
@@ -209,12 +210,12 @@ export default function ContactSection() {
                   animate={{ opacity: 1, y: 0 }}
                   className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-xs font-medium ${
                     status.type === "success"
-                      ? "border-[#D4A853]/45 bg-[#D4A853]/12 text-[#D4A853]"
-                      : "border-[#F5F2EB]/25 bg-[#F5F2EB]/10 text-[#F5F2EB]"
+                      ? "border-white/30 bg-white/[0.08] text-white"
+                      : "border-[#E62429]/60 bg-[#E62429]/15 text-white"
                   }`}
                 >
                   {status.type === "success" && (
-                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E62429]" />
                   )}
                   <span>{status.text}</span>
                 </motion.div>
@@ -225,7 +226,7 @@ export default function ContactSection() {
                 disabled={submitting}
                 whileHover={{ scale: submitting ? 1 : 1.015 }}
                 whileTap={{ scale: submitting ? 1 : 0.98 }}
-                className="font-display inline-flex items-center justify-center gap-2 rounded-full bg-[#F5F2EB] px-8 py-3.5 text-xs font-bold tracking-[0.14em] text-[#0B0B0C] uppercase transition-colors hover:bg-[#D4A853] disabled:opacity-60"
+                className="font-display inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-xs font-bold tracking-[0.14em] text-[#08080A] uppercase transition-colors hover:bg-[#E62429] hover:text-white disabled:opacity-60"
               >
                 {submitting ? (
                   <>

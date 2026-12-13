@@ -211,7 +211,7 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           onClick={handleClose}
-          className="fixed inset-0 z-50 flex justify-end bg-[#0B0B0C]/70 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex justify-end bg-[#08080A]/70 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-label="Shopping bag and checkout drawer"
@@ -222,10 +222,10 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex h-full w-full max-w-md flex-col border-l border-[#F5F2EB]/15 bg-[#0E0E10]/85 shadow-[-24px_0_70px_rgba(0,0,0,0.82)] backdrop-blur-3xl"
+            className="relative flex h-full w-full max-w-md flex-col border-l border-white/15 bg-[#0C0C0F]/86 shadow-[-24px_0_70px_rgba(0,0,0,0.85)] backdrop-blur-3xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#F5F2EB]/[0.09] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
               <div className="flex items-center gap-2.5">
                 {view === "checkout" && (
                   <button
@@ -235,18 +235,18 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                       setErrorMsg(null);
                     }}
                     aria-label="Back to bag"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F2EB]/14 bg-[#F5F2EB]/[0.05] text-[#F5F2EB]/75 hover:border-[#D4A853] hover:text-[#F5F2EB]"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/14 bg-white/[0.05] text-white/75 hover:border-white hover:text-white"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
                 )}
                 <div>
-                  <h2 className="font-display text-base font-bold tracking-tight text-[#F5F2EB]">
+                  <h2 className="font-display text-base font-bold tracking-tight text-white">
                     {view === "cart" && "Your Bag"}
                     {view === "checkout" && "Cash on Delivery"}
                     {view === "receipt" && "Order Confirmed"}
                   </h2>
-                  <p className="text-[11px] text-[#F5F2EB]/45">
+                  <p className="text-[11px] text-white/45">
                     {view === "cart" &&
                       (hasWaterBottle
                         ? "Complimentary Tea Cup unlocked"
@@ -261,7 +261,7 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                 type="button"
                 onClick={handleClose}
                 aria-label="Close bag drawer"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F5F2EB]/14 bg-[#F5F2EB]/[0.05] text-[#F5F2EB]/65 transition-colors hover:border-[#D4A853] hover:text-[#F5F2EB]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/14 bg-white/[0.05] text-white/65 transition-colors hover:border-white hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -273,20 +273,20 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                 <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
                   {items.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-16 text-center">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4A853]/30 bg-[#D4A853]/10 text-[#D4A853]">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.05] text-[#E62429]">
                         <ShoppingBag className="h-6 w-6" />
                       </div>
-                      <h3 className="font-display mt-4 text-lg font-bold text-[#F5F2EB]">
+                      <h3 className="font-display mt-4 text-lg font-bold text-white">
                         Your bag is empty
                       </h3>
-                      <p className="mt-1.5 max-w-xs text-sm text-[#F5F2EB]/55">
+                      <p className="mt-1.5 max-w-xs text-sm text-white/55">
                         Add any TITAN HYDRA bottle from Rs. 200 to unlock a
                         complimentary ceramic Hero Tea Cup (Rs. 0).
                       </p>
                       <button
                         type="button"
                         onClick={handleClose}
-                        className="font-display mt-6 rounded-full bg-[#F5F2EB] px-6 py-2.5 text-xs font-bold tracking-wider text-[#0B0B0C] uppercase hover:bg-[#D4A853]"
+                        className="font-display mt-6 rounded-full bg-white px-6 py-2.5 text-xs font-bold tracking-wider text-[#08080A] uppercase hover:bg-[#E62429] hover:text-white"
                       >
                         Explore Collection
                       </button>
@@ -304,9 +304,9 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, x: 30 }}
-                                className="flex items-center gap-3.5 rounded-2xl border border-[#F5F2EB]/10 bg-[#F5F2EB]/[0.04] p-3 backdrop-blur-md"
+                                className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.04] p-3 backdrop-blur-md"
                               >
-                                <div className="flex h-16 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#F5F2EB]/10 bg-[#101012]">
+                                <div className="flex h-16 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#101012]">
                                   <BottlePreview
                                     shape={item.product.bottle_shape}
                                     color={item.color}
@@ -316,12 +316,12 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                                 </div>
 
                                 <div className="min-w-0 flex-1">
-                                  <p className="truncate text-xs font-semibold text-[#F5F2EB]">
+                                  <p className="truncate text-xs font-semibold text-white">
                                     {item.product.name}
                                   </p>
-                                  <div className="mt-1 flex items-center gap-1.5 text-[11px] text-[#F5F2EB]/50">
+                                  <div className="mt-1 flex items-center gap-1.5 text-[11px] text-white/50">
                                     <span
-                                      className="h-2.5 w-2.5 rounded-full border border-[#F5F2EB]/40"
+                                      className="h-2.5 w-2.5 rounded-full border border-white/40"
                                       style={{ backgroundColor: cMeta.hex }}
                                     />
                                     <span>{cMeta.name}</span>
@@ -330,18 +330,18 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                                   </div>
 
                                   <div className="mt-2.5 flex items-center justify-between">
-                                    <div className="flex items-center rounded-full border border-[#F5F2EB]/14 bg-[#0B0B0C]/55">
+                                    <div className="flex items-center rounded-full border border-white/14 bg-[#08080A]/60">
                                       <button
                                         type="button"
                                         onClick={() =>
                                           updateQuantity(item.key, -1)
                                         }
                                         aria-label="Decrease quantity"
-                                        className="p-1.5 text-[#F5F2EB]/55 hover:text-[#F5F2EB]"
+                                        className="p-1.5 text-white/55 hover:text-white"
                                       >
                                         <Minus className="h-3 w-3" />
                                       </button>
-                                      <span className="w-7 text-center text-xs font-semibold text-[#F5F2EB] tabular-nums">
+                                      <span className="w-7 text-center text-xs font-semibold text-white tabular-nums">
                                         {item.quantity}
                                       </span>
                                       <button
@@ -350,21 +350,21 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                                           updateQuantity(item.key, 1)
                                         }
                                         aria-label="Increase quantity"
-                                        className="p-1.5 text-[#F5F2EB]/55 hover:text-[#F5F2EB]"
+                                        className="p-1.5 text-white/55 hover:text-white"
                                       >
                                         <Plus className="h-3 w-3" />
                                       </button>
                                     </div>
 
                                     <div className="flex items-center gap-2">
-                                      <span className="font-display text-sm font-bold text-[#F5F2EB] tabular-nums">
+                                      <span className="font-display text-sm font-bold text-white tabular-nums">
                                         Rs. {item.product.price * item.quantity}
                                       </span>
                                       <button
                                         type="button"
                                         onClick={() => removeItem(item.key)}
                                         aria-label={`Remove ${item.product.name}`}
-                                        className="rounded-full p-1.5 text-[#F5F2EB]/40 transition-colors hover:bg-[#F5F2EB]/10 hover:text-[#F5F2EB]"
+                                        className="rounded-full p-1.5 text-white/40 transition-colors hover:bg-white/10 hover:text-white"
                                       >
                                         <Trash2 className="h-3.5 w-3.5" />
                                       </button>
@@ -382,28 +382,26 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                         <motion.div
                           initial={{ opacity: 0, scale: 0.98 }}
                           animate={{ opacity: 1, scale: 1 }}
-                          className="glass-gold rounded-2xl p-4"
+                          className="glass-accent rounded-2xl p-4"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D4A853] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#0B0B0C] uppercase">
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E62429] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">
                                 <Gift className="h-3 w-3" />
                                 Complimentary Gift
                               </span>
-                              <h3 className="font-display mt-1.5 text-sm font-bold text-[#F5F2EB]">
+                              <h3 className="font-display mt-1.5 text-sm font-bold text-white">
                                 Claim Your FREE Tea Cup
                               </h3>
-                              <p className="text-[11px] text-[#F5F2EB]/65">
+                              <p className="text-[11px] text-white/70">
                                 Choose 1 of 10 Hero Tea Cups —{" "}
-                                <strong className="text-[#D4A853]">
-                                  Rs. 0 / FREE
-                                </strong>
+                                <strong className="text-white">Rs. 0 / FREE</strong>
                               </p>
                             </div>
                             <button
                               type="button"
                               onClick={() => setShowAllCups((v) => !v)}
-                              className="flex items-center gap-1 rounded-full border border-[#F5F2EB]/15 bg-[#0B0B0C]/50 px-2.5 py-1 text-[10px] font-medium text-[#F5F2EB]/80 hover:border-[#D4A853]"
+                              className="flex items-center gap-1 rounded-full border border-white/15 bg-[#08080A]/50 px-2.5 py-1 text-[10px] font-medium text-white/80 hover:border-white"
                             >
                               {showAllCups ? (
                                 <>
@@ -418,7 +416,7 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                           </div>
 
                           {freeTeaCup && (
-                            <div className="mt-3 flex items-center gap-3 rounded-xl border border-[#D4A853]/45 bg-[#0B0B0C]/60 p-2.5">
+                            <div className="mt-3 flex items-center gap-3 rounded-xl border border-white/20 bg-[#08080A]/65 p-2.5">
                               <div className="flex h-12 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#101012]">
                                 <BottlePreview
                                   shape="teacup"
@@ -428,14 +426,14 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                                 />
                               </div>
                               <div className="min-w-0 flex-1">
-                                <p className="truncate text-xs font-semibold text-[#F5F2EB]">
+                                <p className="truncate text-xs font-semibold text-white">
                                   {freeTeaCup.name}
                                 </p>
                                 <div className="flex items-center gap-2 text-[11px]">
-                                  <span className="font-bold text-[#D4A853]">
+                                  <span className="font-bold text-[#E62429]">
                                     Rs. 0 / FREE
                                   </span>
-                                  <span className="text-[#F5F2EB]/35 line-through">
+                                  <span className="text-white/35 line-through">
                                     Rs. {freeTeaCup.price}
                                   </span>
                                 </div>
@@ -443,7 +441,7 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                               <button
                                 type="button"
                                 onClick={clearFreeTeaCup}
-                                className="rounded-full px-2.5 py-1 text-[10px] font-medium text-[#F5F2EB]/55 hover:bg-[#F5F2EB]/10 hover:text-[#F5F2EB]"
+                                className="rounded-full px-2.5 py-1 text-[10px] font-medium text-white/55 hover:bg-white/10 hover:text-white"
                               >
                                 Remove
                               </button>
@@ -463,8 +461,8 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                                     }
                                     className={`flex items-center gap-2 rounded-xl border p-2 text-left transition-all ${
                                       selected
-                                        ? "border-[#D4A853] bg-[#D4A853]/16"
-                                        : "border-[#F5F2EB]/10 bg-[#0B0B0C]/45 hover:border-[#D4A853]/45"
+                                        ? "border-white bg-white/12"
+                                        : "border-white/10 bg-[#08080A]/50 hover:border-white/35"
                                     }`}
                                   >
                                     <div className="flex h-11 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#101012]">
@@ -476,18 +474,18 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                                       />
                                     </div>
                                     <div className="min-w-0 flex-1">
-                                      <p className="line-clamp-2 text-[10px] font-medium leading-tight text-[#F5F2EB]">
+                                      <p className="line-clamp-2 text-[10px] font-medium leading-tight text-white">
                                         {cup.name.replace("TITAN HYDRA ", "")}
                                       </p>
                                       <div className="mt-1 flex items-center gap-1">
-                                        <span className="text-[10px] font-bold text-[#D4A853]">
+                                        <span className="text-[10px] font-bold text-[#E62429]">
                                           FREE
                                         </span>
-                                        <span className="text-[9px] text-[#F5F2EB]/35 line-through">
+                                        <span className="text-[9px] text-white/35 line-through">
                                           Rs.{cup.price}
                                         </span>
                                         {selected && (
-                                          <Check className="ml-auto h-3.5 w-3.5 text-[#D4A853]" />
+                                          <Check className="ml-auto h-3.5 w-3.5 text-white" />
                                         )}
                                       </div>
                                     </div>
@@ -498,10 +496,10 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                           )}
                         </motion.div>
                       ) : (
-                        <div className="rounded-2xl border border-[#F5F2EB]/10 bg-[#F5F2EB]/[0.04] p-3.5 text-xs text-[#F5F2EB]/65">
+                        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 text-xs text-white/65">
                           Add any water bottle (from Rs. 200) to unlock 1 of 10
                           ceramic Tea Cups for{" "}
-                          <strong className="text-[#D4A853]">Rs. 0 / FREE</strong>.
+                          <strong className="text-white">Rs. 0 / FREE</strong>.
                         </div>
                       )}
                     </>
@@ -509,34 +507,34 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                 </div>
 
                 {items.length > 0 && (
-                  <div className="border-t border-[#F5F2EB]/[0.09] bg-[#0B0B0C]/70 p-5 backdrop-blur-xl">
+                  <div className="border-t border-white/[0.08] bg-[#08080A]/75 p-5 backdrop-blur-xl">
                     <div className="space-y-1.5 text-xs">
-                      <div className="flex justify-between text-[#F5F2EB]/55">
+                      <div className="flex justify-between text-white/55">
                         <span>Subtotal</span>
-                        <span className="font-medium text-[#F5F2EB] tabular-nums">
+                        <span className="font-medium text-white tabular-nums">
                           Rs. {subtotal}
                         </span>
                       </div>
-                      <div className="flex justify-between text-[#F5F2EB]/55">
+                      <div className="flex justify-between text-white/55">
                         <span>Cash on Delivery</span>
-                        <span className="font-semibold text-[#D4A853]">FREE</span>
+                        <span className="font-semibold text-white">FREE</span>
                       </div>
                       {hasWaterBottle && freeTeaCup && (
-                        <div className="flex justify-between text-[#D4A853]">
+                        <div className="flex justify-between text-white">
                           <span className="inline-flex items-center gap-1 font-medium">
-                            <Gift className="h-3.5 w-3.5" />
+                            <Gift className="h-3.5 w-3.5 text-[#E62429]" />
                             Complimentary Tea Cup
                           </span>
-                          <span className="font-semibold">
+                          <span className="font-semibold text-[#E62429]">
                             Rs. 0 (Saved Rs. {freeGiftSavings})
                           </span>
                         </div>
                       )}
-                      <div className="flex items-baseline justify-between border-t border-[#F5F2EB]/[0.09] pt-3">
-                        <span className="font-display text-sm font-bold text-[#F5F2EB]">
+                      <div className="flex items-baseline justify-between border-t border-white/[0.08] pt-3">
+                        <span className="font-display text-sm font-bold text-white">
                           Total
                         </span>
-                        <span className="font-display text-xl font-bold text-[#F5F2EB] tabular-nums">
+                        <span className="font-display text-xl font-bold text-white tabular-nums">
                           Rs. {totalAmount}
                         </span>
                       </div>
@@ -547,7 +545,7 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                       whileHover={{ scale: 1.015 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => setView("checkout")}
-                      className="font-display mt-4 flex w-full items-center justify-center rounded-full bg-[#D4A853] py-3.5 text-xs font-bold tracking-[0.14em] text-[#0B0B0C] uppercase transition-colors hover:bg-[#E2BA68]"
+                      className="font-display mt-4 flex w-full items-center justify-center rounded-full bg-white py-3.5 text-xs font-bold tracking-[0.14em] text-[#08080A] uppercase transition-colors hover:bg-[#E62429] hover:text-white"
                     >
                       Proceed to Checkout — Rs. {totalAmount}
                     </motion.button>
@@ -563,19 +561,19 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                 className="flex flex-1 flex-col overflow-hidden"
               >
                 <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
-                  <div className="rounded-2xl border border-[#F5F2EB]/10 bg-[#F5F2EB]/[0.04] p-4 text-xs">
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="text-[#F5F2EB]/60">
+                      <span className="text-white/60">
                         {items.reduce((s, i) => s + i.quantity, 0)} item(s)
                         {hasWaterBottle && freeTeaCup ? " + 1 Free Tea Cup" : ""}
                       </span>
-                      <span className="font-display text-base font-bold text-[#F5F2EB] tabular-nums">
+                      <span className="font-display text-base font-bold text-white tabular-nums">
                         Rs. {totalAmount}
                       </span>
                     </div>
                     {hasWaterBottle && freeTeaCup && (
-                      <p className="mt-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[#D4A853]">
-                        <Gift className="h-3.5 w-3.5" />
+                      <p className="mt-1.5 flex items-center gap-1.5 text-[11px] font-medium text-white/85">
+                        <Gift className="h-3.5 w-3.5 text-[#E62429]" />
                         Complimentary Gift: {freeTeaCup.name} (Rs. 0)
                       </p>
                     )}
@@ -584,9 +582,9 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                   <div>
                     <label
                       htmlFor="checkout-name"
-                      className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#F5F2EB]/65"
+                      className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-white/65"
                     >
-                      <User className="h-3.5 w-3.5 text-[#D4A853]" />
+                      <User className="h-3.5 w-3.5 text-[#E62429]" />
                       Customer Name
                     </label>
                     <input
@@ -596,16 +594,16 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Full name"
-                      className="w-full rounded-xl border border-[#F5F2EB]/14 bg-[#F5F2EB]/[0.04] px-3.5 py-2.5 text-sm text-[#F5F2EB] placeholder-[#F5F2EB]/30 focus:border-[#D4A853] focus:outline-none"
+                      className="w-full rounded-xl border border-white/14 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:border-white/60 focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="checkout-phone"
-                      className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#F5F2EB]/65"
+                      className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-white/65"
                     >
-                      <Phone className="h-3.5 w-3.5 text-[#D4A853]" />
+                      <Phone className="h-3.5 w-3.5 text-[#E62429]" />
                       Phone Number
                     </label>
                     <input
@@ -615,16 +613,16 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="0300-1234567"
-                      className="w-full rounded-xl border border-[#F5F2EB]/14 bg-[#F5F2EB]/[0.04] px-3.5 py-2.5 text-sm text-[#F5F2EB] placeholder-[#F5F2EB]/30 focus:border-[#D4A853] focus:outline-none"
+                      className="w-full rounded-xl border border-white/14 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:border-white/60 focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="checkout-address"
-                      className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#F5F2EB]/65"
+                      className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-white/65"
                     >
-                      <MapPin className="h-3.5 w-3.5 text-[#D4A853]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#E62429]" />
                       Shipping Address
                     </label>
                     <textarea
@@ -634,44 +632,44 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="House / Street, Area, City"
-                      className="w-full resize-none rounded-xl border border-[#F5F2EB]/14 bg-[#F5F2EB]/[0.04] px-3.5 py-2.5 text-sm text-[#F5F2EB] placeholder-[#F5F2EB]/30 focus:border-[#D4A853] focus:outline-none"
+                      className="w-full resize-none rounded-xl border border-white/14 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:border-white/60 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <span className="mb-1.5 block text-xs font-medium text-[#F5F2EB]/65">
+                    <span className="mb-1.5 block text-xs font-medium text-white/65">
                       Payment Method
                     </span>
-                    <div className="glass-gold flex items-center gap-3 rounded-2xl p-3.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D4A853]/18 text-[#D4A853]">
+                    <div className="glass-accent flex items-center gap-3 rounded-2xl p-3.5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E62429] text-white">
                         <Banknote className="h-5 w-5" />
                       </div>
                       <div className="flex-1">
-                        <p className="text-sm font-semibold text-[#F5F2EB]">
+                        <p className="text-sm font-semibold text-white">
                           Cash on Delivery
                         </p>
-                        <p className="text-[11px] text-[#F5F2EB]/60">
+                        <p className="text-[11px] text-white/65">
                           Pay Rs. {totalAmount} at your doorstep
                         </p>
                       </div>
-                      <CheckCircle2 className="h-5 w-5 text-[#D4A853]" />
+                      <CheckCircle2 className="h-5 w-5 text-white" />
                     </div>
                   </div>
 
                   {errorMsg && (
-                    <div className="rounded-xl border border-[#F5F2EB]/25 bg-[#F5F2EB]/10 px-3.5 py-2.5 text-xs font-medium text-[#F5F2EB]">
+                    <div className="rounded-xl border border-[#E62429]/60 bg-[#E62429]/15 px-3.5 py-2.5 text-xs font-medium text-white">
                       {errorMsg}
                     </div>
                   )}
                 </div>
 
-                <div className="border-t border-[#F5F2EB]/[0.09] bg-[#0B0B0C]/70 p-5">
+                <div className="border-t border-white/[0.08] bg-[#08080A]/75 p-5">
                   <motion.button
                     type="submit"
                     disabled={submitting}
                     whileHover={{ scale: submitting ? 1 : 1.015 }}
                     whileTap={{ scale: submitting ? 1 : 0.98 }}
-                    className="font-display flex w-full items-center justify-center gap-2 rounded-full bg-[#D4A853] py-3.5 text-xs font-bold tracking-[0.14em] text-[#0B0B0C] uppercase disabled:opacity-60"
+                    className="font-display flex w-full items-center justify-center gap-2 rounded-full bg-[#E62429] py-3.5 text-xs font-bold tracking-[0.14em] text-white uppercase transition-colors hover:bg-white hover:text-[#08080A] disabled:opacity-60"
                   >
                     {submitting ? (
                       <>
@@ -702,82 +700,84 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{ type: "spring", stiffness: 320, damping: 20 }}
-                      className="flex h-14 w-14 items-center justify-center rounded-full border border-[#D4A853] bg-[#D4A853]/14 text-[#D4A853]"
+                      className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E62429] text-white"
                     >
                       <CheckCircle2 className="h-7 w-7" />
                     </motion.div>
-                    <h3 className="font-display mt-3 text-xl font-bold text-[#F5F2EB]">
+                    <h3 className="font-display mt-3 text-xl font-bold text-white">
                       Order Confirmed
                     </h3>
-                    <p className="mt-1 text-xs text-[#F5F2EB]/55">
+                    <p className="mt-1 text-xs text-white/55">
                       Your TITAN HYDRA order is prepared for dispatch.
                     </p>
                   </div>
 
-                  <div className="space-y-3 rounded-2xl border border-[#F5F2EB]/12 bg-[#F5F2EB]/[0.04] p-4 text-xs">
-                    <div className="flex items-center justify-between border-b border-[#F5F2EB]/[0.08] pb-2.5">
-                      <span className="text-[#F5F2EB]/50">Order ID</span>
-                      <span className="font-mono font-semibold text-[#D4A853]">
+                  <div className="space-y-3 rounded-2xl border border-white/12 bg-white/[0.04] p-4 text-xs">
+                    <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
+                      <span className="text-white/50">Order ID</span>
+                      <span className="font-mono font-semibold text-white">
                         {receipt.orderId.slice(0, 18).toUpperCase()}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2.5 text-[11px]">
                       <div>
-                        <span className="block text-[#F5F2EB]/45">Customer</span>
-                        <span className="font-semibold text-[#F5F2EB]">
+                        <span className="block text-white/45">Customer</span>
+                        <span className="font-semibold text-white">
                           {receipt.customerName}
                         </span>
                       </div>
                       <div>
-                        <span className="block text-[#F5F2EB]/45">Phone</span>
-                        <span className="font-semibold text-[#F5F2EB]">
+                        <span className="block text-white/45">Phone</span>
+                        <span className="font-semibold text-white">
                           {receipt.phone}
                         </span>
                       </div>
                       <div className="col-span-2">
-                        <span className="block text-[#F5F2EB]/45">Address</span>
-                        <span className="text-[#F5F2EB]/80">{receipt.address}</span>
+                        <span className="block text-white/45">Address</span>
+                        <span className="text-white/80">{receipt.address}</span>
                       </div>
                       <div className="col-span-2">
-                        <span className="block text-[#F5F2EB]/45">Payment</span>
-                        <span className="font-semibold text-[#D4A853]">
+                        <span className="block text-white/45">Payment</span>
+                        <span className="font-semibold text-white">
                           {receipt.paymentMethod}
                         </span>
                       </div>
                     </div>
 
-                    <div className="border-t border-[#F5F2EB]/[0.08] pt-2.5">
+                    <div className="border-t border-white/[0.08] pt-2.5">
                       <ul className="space-y-1.5">
                         {receipt.items.map((item, idx) => (
                           <li
                             key={`${item.name}-${idx}`}
                             className="flex items-center justify-between gap-2 text-[11px]"
                           >
-                            <span className="truncate text-[#F5F2EB]/80">
+                            <span className="truncate text-white/80">
                               {item.quantity}× {item.name} ({COLOR_MAP[item.color].name})
                             </span>
-                            <span className="shrink-0 font-semibold text-[#F5F2EB] tabular-nums">
+                            <span className="shrink-0 font-semibold text-white tabular-nums">
                               Rs. {item.price * item.quantity}
                             </span>
                           </li>
                         ))}
                         {receipt.freeTeaCup && (
-                          <li className="flex items-center justify-between gap-2 rounded-lg bg-[#D4A853]/12 px-2 py-1 text-[11px] text-[#D4A853]">
+                          <li className="flex items-center justify-between gap-2 rounded-lg bg-[#E62429]/15 px-2 py-1 text-[11px] text-white">
                             <span className="truncate font-medium">
                               1× {receipt.freeTeaCup.name} (Complimentary)
                             </span>
-                            <span className="shrink-0 font-bold">Rs. 0</span>
+                            <span className="shrink-0 font-bold text-[#E62429]">
+                              Rs. 0
+                            </span>
                           </li>
                         )}
                       </ul>
                     </div>
 
-                    <div className="flex items-baseline justify-between border-t border-[#F5F2EB]/[0.08] pt-2.5">
-                      <span className="font-display text-xs font-bold text-[#F5F2EB] uppercase">
+                    <div className="flex items-baseline justify-between border-t border-white/[0.08] pt-2.5">
+                      <span className="font-display text-xs font-bold text-white uppercase">
                         Total (COD)
                       </span>
-                      <span className="font-display text-lg font-bold text-[#F5F2EB] tabular-nums">
+                      <span className="font-display text-lg font-bold text-white tabular-nums">
                         Rs. {receipt.totalAmount}
                       </span>
                     </div>
@@ -787,7 +787,7 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="font-display mt-6 w-full rounded-full bg-[#F5F2EB] py-3 text-xs font-bold tracking-[0.14em] text-[#0B0B0C] uppercase hover:bg-[#D4A853]"
+                  className="font-display mt-6 w-full rounded-full bg-white py-3 text-xs font-bold tracking-[0.14em] text-[#08080A] uppercase hover:bg-[#E62429] hover:text-white"
                 >
                   Continue Shopping
                 </button>

@@ -98,26 +98,25 @@ export default function CollectionShowcase({
   return (
     <section
       aria-label="Shop by collection"
-      className="relative border-b border-[#F5F2EB]/[0.08] py-16 sm:py-20"
+      className="relative border-b border-white/[0.08] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Editorial Heading */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <span className="text-[11px] font-semibold tracking-[0.24em] text-[#D4A853] uppercase">
+            <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.24em] text-white/60 uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E62429]" />
               Curated Lineup
             </span>
-            <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-[#F5F2EB] sm:text-3xl">
+            <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Shop by Collection
             </h2>
           </div>
-          <p className="max-w-md text-xs leading-relaxed text-[#F5F2EB]/50 sm:text-right">
+          <p className="max-w-md text-xs leading-relaxed text-white/50 sm:text-right">
             Four distinct silhouettes engineered by Labour Bottles — each
             unlocking a complimentary TITAN HYDRA ceramic tea cup.
           </p>
         </div>
 
-        {/* 4 Frosted Glass Showroom Collection Tiles */}
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {COLLECTIONS.map((col) => (
             <motion.button
@@ -126,13 +125,13 @@ export default function CollectionShowcase({
               whileHover={{ y: -5 }}
               transition={{ type: "spring", stiffness: 300, damping: 24 }}
               onClick={() => handleSelect(col.category)}
-              className="glass-surface group flex flex-col overflow-hidden rounded-3xl p-3 text-left transition-all duration-300 hover:border-[#D4A853]/55"
+              className="glass-surface group flex flex-col overflow-hidden rounded-3xl p-3 text-left transition-all duration-300 hover:border-white/30"
             >
-              <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-2xl border border-[#F5F2EB]/[0.07] bg-[#101012]">
-                <span className="absolute top-3 left-3 z-20 rounded-full border border-[#F5F2EB]/15 bg-[#0B0B0C]/65 px-2.5 py-1 text-[10px] font-semibold tracking-widest text-[#D4A853] backdrop-blur-md">
-                  {col.num} • {col.count}
+              <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-2xl border border-white/[0.07] bg-[#101012]">
+                <span className="absolute top-3 left-3 z-20 rounded-full border border-white/15 bg-[#08080A]/70 px-2.5 py-1 text-[10px] font-semibold tracking-widest text-white/90 backdrop-blur-md">
+                  <span className="text-[#E62429]">{col.num}</span> • {col.count}
                 </span>
-                <span className="absolute top-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F2EB]/15 bg-[#0B0B0C]/65 text-[#F5F2EB]/75 backdrop-blur-md transition-colors group-hover:border-[#D4A853] group-hover:text-[#D4A853]">
+                <span className="absolute top-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#08080A]/70 text-white/75 backdrop-blur-md transition-colors group-hover:border-[#E62429] group-hover:bg-[#E62429] group-hover:text-white">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
                 <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-105">
@@ -147,14 +146,14 @@ export default function CollectionShowcase({
               <div className="flex flex-1 flex-col justify-between px-2 pt-4 pb-2">
                 <div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-display text-base font-bold text-[#F5F2EB] transition-colors group-hover:text-[#D4A853]">
+                    <h3 className="font-display text-base font-bold text-white transition-colors group-hover:text-[#E62429]">
                       {col.title}
                     </h3>
-                    <span className="font-display text-sm font-bold text-[#D4A853] tabular-nums">
+                    <span className="font-display text-sm font-bold text-white tabular-nums">
                       {col.price}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#F5F2EB]/50">
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/50">
                     {col.subtitle}
                   </p>
                 </div>
@@ -163,8 +162,8 @@ export default function CollectionShowcase({
           ))}
         </div>
 
-        {/* Frosted Glass Showroom Pillars Ribbon */}
-        <div className="glass-surface mt-8 grid grid-cols-1 gap-4 rounded-3xl p-5 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-[#F5F2EB]/[0.08]">
+        {/* Frosted Glass Brand Pillars Ribbon */}
+        <div className="glass-surface mt-8 grid grid-cols-1 gap-4 rounded-3xl p-5 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-white/[0.08]">
           {PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
@@ -172,14 +171,14 @@ export default function CollectionShowcase({
                 key={pillar.title}
                 className="flex items-center gap-3.5 lg:px-4 first:lg:pl-1"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4A853]/30 bg-[#D4A853]/10 text-[#D4A853]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.05] text-[#E62429]">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-[#F5F2EB]">
+                  <p className="text-xs font-semibold text-white">
                     {pillar.title}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#F5F2EB]/48">
+                  <p className="mt-0.5 text-[11px] text-white/48">
                     {pillar.detail}
                   </p>
                 </div>

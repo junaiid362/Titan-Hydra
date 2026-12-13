@@ -119,16 +119,17 @@ export default function Navbar({
           className="group flex shrink-0 items-center gap-3 focus:outline-none"
           aria-label="Labour Bottles flagship home"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4A853]/35 bg-[#F5F2EB]/[0.05] backdrop-blur-md transition-colors duration-200 group-hover:border-[#D4A853]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] backdrop-blur-md transition-colors duration-200 group-hover:border-[#E62429]">
             <svg viewBox="0 0 80 60" className="h-8 w-8" aria-hidden="true">
               <TitanHydraCrest cx={40} cy={32} scale={1.04} />
             </svg>
           </div>
           <div className="leading-none">
-            <span className="font-display block text-sm font-bold tracking-[0.2em] text-[#F5F2EB] uppercase sm:text-base">
-              Labour <span className="text-[#D4A853]">Bottles</span>
+            <span className="font-display flex items-center gap-1.5 text-sm font-bold tracking-[0.2em] text-white uppercase sm:text-base">
+              Labour Bottles
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#E62429]" />
             </span>
-            <span className="mt-1 block text-[9px] font-medium tracking-[0.28em] text-[#F5F2EB]/45 uppercase">
+            <span className="mt-1 block text-[9px] font-medium tracking-[0.28em] text-white/45 uppercase">
               TITAN HYDRA Flagship
             </span>
           </div>
@@ -137,13 +138,13 @@ export default function Navbar({
         {/* Smoked Glass Search Bar */}
         <div ref={searchWrapRef} className="relative mx-auto flex-1 max-w-xl">
           <div
-            className={`flex items-center rounded-full border bg-[#F5F2EB]/[0.05] px-4 py-2.5 backdrop-blur-xl transition-all duration-200 ${
+            className={`flex items-center rounded-full border bg-white/[0.05] px-4 py-2.5 backdrop-blur-xl transition-all duration-200 ${
               isSearchFocused
-                ? "border-[#D4A853]/70 bg-[#F5F2EB]/[0.08]"
-                : "border-[#F5F2EB]/12 hover:border-[#F5F2EB]/25"
+                ? "border-white/45 bg-white/[0.08]"
+                : "border-white/12 hover:border-white/25"
             }`}
           >
-            <Search className="mr-2.5 h-4 w-4 shrink-0 text-[#F5F2EB]/45" />
+            <Search className="mr-2.5 h-4 w-4 shrink-0 text-white/45" />
             <input
               type="text"
               value={searchQuery}
@@ -151,21 +152,20 @@ export default function Navbar({
               onFocus={() => setIsSearchFocused(true)}
               placeholder="Search Stanley-Style, Gym, Kids, Home bottles or Tea Cups..."
               aria-label="Search products"
-              className="w-full bg-transparent text-sm text-[#F5F2EB] placeholder-[#F5F2EB]/38 focus:outline-none"
+              className="w-full bg-transparent text-sm text-white placeholder-white/38 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
                 aria-label="Clear search"
-                className="ml-2 rounded-full p-1 text-[#F5F2EB]/50 transition-colors hover:bg-[#F5F2EB]/10 hover:text-[#F5F2EB]"
+                className="ml-2 rounded-full p-1 text-white/50 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
 
-          {/* Live Search Dropdown */}
           <AnimatePresence>
             {isSearchFocused && searchQuery.trim().length > 0 && (
               <motion.div
@@ -173,17 +173,17 @@ export default function Navbar({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 6, scale: 0.98 }}
                 transition={{ duration: 0.16 }}
-                className="glass-surface-strong absolute right-0 left-0 top-full z-50 mt-2.5 overflow-hidden rounded-2xl bg-[#0F0F11]/92"
+                className="glass-surface-strong absolute right-0 left-0 top-full z-50 mt-2.5 overflow-hidden rounded-2xl bg-[#0D0D10]/94"
               >
                 {dropdownResults.length > 0 ? (
                   <>
-                    <div className="flex items-center justify-between border-b border-[#F5F2EB]/[0.08] px-4 py-2.5 text-[11px] font-medium tracking-[0.14em] text-[#F5F2EB]/45 uppercase">
+                    <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-2.5 text-[11px] font-medium tracking-[0.14em] text-white/45 uppercase">
                       <span>Catalog Matches</span>
-                      <span className="text-[#D4A853]">
+                      <span className="text-white/80">
                         {dropdownResults.length} shown
                       </span>
                     </div>
-                    <ul className="divide-y divide-[#F5F2EB]/[0.06]">
+                    <ul className="divide-y divide-white/[0.06]">
                       {dropdownResults.map((item) => (
                         <li key={item.id}>
                           <button
@@ -192,9 +192,9 @@ export default function Navbar({
                               setIsSearchFocused(false);
                               onQuickView(item);
                             }}
-                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[#F5F2EB]/[0.06]"
+                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-white/[0.06]"
                           >
-                            <div className="flex h-12 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#F5F2EB]/10 bg-[#101012]">
+                            <div className="flex h-12 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[#101012]">
                               <BottlePreview
                                 shape={item.bottle_shape}
                                 color={item.defaultColor}
@@ -203,25 +203,25 @@ export default function Navbar({
                               />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-sm font-medium text-[#F5F2EB]">
+                              <p className="truncate text-sm font-medium text-white">
                                 {item.name}
                               </p>
-                              <div className="mt-0.5 flex items-center gap-2 text-xs text-[#F5F2EB]/45">
+                              <div className="mt-0.5 flex items-center gap-2 text-xs text-white/45">
                                 <span>{item.category}</span>
                                 <span>•</span>
-                                <span className="inline-flex items-center gap-1 text-[#F5F2EB]/75">
-                                  <Star className="h-3 w-3 fill-[#D4A853] text-[#D4A853]" />
+                                <span className="inline-flex items-center gap-1 text-white/75">
+                                  <Star className="h-3 w-3 fill-[#E62429] text-[#E62429]" />
                                   {item.rating.toFixed(1)}
                                 </span>
                               </div>
                             </div>
                             <div className="shrink-0 text-right">
-                              <p className="font-display text-sm font-semibold text-[#F5F2EB] tabular-nums">
+                              <p className="font-display text-sm font-semibold text-white tabular-nums">
                                 Rs. {item.price}
                               </p>
                               {item.is_tea_cup && (
-                                <span className="text-[10px] font-medium text-[#D4A853]">
-                                  Complimentary w/ Bottle
+                                <span className="text-[10px] font-medium text-[#E62429]">
+                                  Free w/ Bottle
                                 </span>
                               )}
                             </div>
@@ -232,13 +232,13 @@ export default function Navbar({
                     <button
                       type="button"
                       onClick={handleViewAllSearchResults}
-                      className="flex w-full items-center justify-center border-t border-[#F5F2EB]/[0.08] bg-[#F5F2EB]/[0.03] py-2.5 text-xs font-semibold tracking-[0.14em] text-[#D4A853] uppercase transition-colors hover:bg-[#D4A853]/12"
+                      className="flex w-full items-center justify-center border-t border-white/[0.08] bg-white/[0.03] py-2.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#E62429]"
                     >
                       View all results in catalog →
                     </button>
                   </>
                 ) : (
-                  <div className="px-4 py-6 text-center text-sm text-[#F5F2EB]/55">
+                  <div className="px-4 py-6 text-center text-sm text-white/55">
                     No TITAN HYDRA pieces matched &ldquo;{searchQuery}&rdquo;.
                   </div>
                 )}
@@ -252,9 +252,9 @@ export default function Navbar({
           <button
             type="button"
             onClick={handleContactClick}
-            className="hidden items-center gap-1.5 rounded-full border border-[#F5F2EB]/12 bg-[#F5F2EB]/[0.04] px-4 py-2 text-xs font-medium text-[#F5F2EB]/80 backdrop-blur-md transition-all hover:border-[#D4A853]/60 hover:text-[#F5F2EB] md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-white/80 backdrop-blur-md transition-all hover:border-white/35 hover:text-white md:inline-flex"
           >
-            <Phone className="h-3.5 w-3.5 text-[#D4A853]" />
+            <Phone className="h-3.5 w-3.5 text-[#E62429]" />
             Contact
           </button>
 
@@ -266,15 +266,15 @@ export default function Navbar({
             aria-label="Open shopping bag"
             className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold backdrop-blur-xl transition-all ${
               needsFreeCupPick
-                ? "border-[#D4A853] bg-[#D4A853]/15 text-[#F5F2EB]"
-                : "border-[#F5F2EB]/16 bg-[#F5F2EB]/[0.06] text-[#F5F2EB] hover:border-[#D4A853]/70 hover:bg-[#F5F2EB]/[0.1]"
+                ? "border-[#E62429] bg-[#E62429]/15 text-white"
+                : "border-white/16 bg-white/[0.06] text-white hover:border-white/40 hover:bg-white/[0.1]"
             }`}
           >
-            <ShoppingBag className="h-4 w-4 text-[#D4A853]" />
+            <ShoppingBag className="h-4 w-4 text-white" />
             <span className="hidden sm:inline">Bag</span>
 
             {needsFreeCupPick && (
-              <span className="hidden items-center gap-1 rounded-full bg-[#D4A853] px-2 py-0.5 text-[10px] font-bold text-[#0B0B0C] lg:inline-flex">
+              <span className="hidden items-center gap-1 rounded-full bg-[#E62429] px-2 py-0.5 text-[10px] font-bold text-white lg:inline-flex">
                 <Gift className="h-3 w-3" />
                 FREE CUP
               </span>
@@ -285,7 +285,7 @@ export default function Navbar({
               initial={{ scale: 0.6 }}
               animate={{ scale: [1.3, 0.92, 1] }}
               transition={{ duration: 0.35 }}
-              className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#D4A853] px-1.5 text-[11px] font-bold text-[#0B0B0C] tabular-nums"
+              className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#E62429] px-1.5 text-[11px] font-bold text-white tabular-nums"
             >
               {totalItemCount}
             </motion.span>
@@ -295,7 +295,7 @@ export default function Navbar({
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F5F2EB]/14 bg-[#F5F2EB]/[0.05] text-[#F5F2EB]/80 md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/14 bg-white/[0.05] text-white/80 md:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" />
@@ -306,10 +306,10 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Editorial Category Strip */}
+      {/* Category Strip */}
       <nav
         aria-label="Category quick links"
-        className="hidden border-t border-[#F5F2EB]/[0.07] bg-[#F5F2EB]/[0.015] md:block"
+        className="hidden border-t border-white/[0.06] bg-white/[0.015] md:block"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 lg:px-8">
           <div className="flex items-center gap-1.5">
@@ -322,8 +322,8 @@ export default function Navbar({
                   onClick={() => handleCategoryClick(link.category)}
                   className={`rounded-full px-3.5 py-1 text-xs font-medium tracking-wide transition-all ${
                     active
-                      ? "border border-[#D4A853]/55 bg-[#D4A853]/14 text-[#D4A853]"
-                      : "text-[#F5F2EB]/55 hover:bg-[#F5F2EB]/[0.06] hover:text-[#F5F2EB]"
+                      ? "bg-white font-semibold text-[#08080A]"
+                      : "text-white/55 hover:bg-white/[0.07] hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -331,14 +331,14 @@ export default function Navbar({
               );
             })}
           </div>
-          <div className="flex items-center gap-4 text-xs text-[#F5F2EB]/45">
-            <span className="inline-flex items-center gap-1.5 text-[#D4A853]">
-              <Gift className="h-3.5 w-3.5" />
+          <div className="flex items-center gap-4 text-xs text-white/45">
+            <span className="inline-flex items-center gap-1.5 text-white/80">
+              <Gift className="h-3.5 w-3.5 text-[#E62429]" />
               Complimentary Tea Cup w/ Every Bottle
             </span>
-            <span className="text-[#F5F2EB]/15">|</span>
+            <span className="text-white/15">|</span>
             <span>
-              Concierge: <strong className="text-[#F5F2EB]">0000</strong>
+              Concierge: <strong className="text-white">0000</strong>
             </span>
           </div>
         </div>
@@ -352,7 +352,7 @@ export default function Navbar({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-[#F5F2EB]/[0.08] bg-[#0B0B0C]/90 backdrop-blur-2xl md:hidden"
+            className="overflow-hidden border-t border-white/[0.08] bg-[#08080A]/92 backdrop-blur-2xl md:hidden"
           >
             <div className="grid grid-cols-2 gap-2 p-4">
               {QUICK_LINKS.map((link) => (
@@ -362,8 +362,8 @@ export default function Navbar({
                   onClick={() => handleCategoryClick(link.category)}
                   className={`rounded-xl border px-3 py-2 text-left text-xs font-medium ${
                     activeCategory === link.category
-                      ? "border-[#D4A853]/65 bg-[#D4A853]/14 text-[#D4A853]"
-                      : "border-[#F5F2EB]/10 bg-[#F5F2EB]/[0.04] text-[#F5F2EB]/75"
+                      ? "border-white bg-white font-semibold text-[#08080A]"
+                      : "border-white/10 bg-white/[0.04] text-white/75"
                   }`}
                 >
                   {link.label}
@@ -372,9 +372,9 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={handleContactClick}
-                className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-[#F5F2EB]/15 bg-[#F5F2EB]/[0.05] px-3 py-2.5 text-xs font-medium text-[#F5F2EB]"
+                className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-3 py-2.5 text-xs font-medium text-white"
               >
-                <Phone className="h-3.5 w-3.5 text-[#D4A853]" />
+                <Phone className="h-3.5 w-3.5 text-[#E62429]" />
                 Contact Showroom (0000 • XYZ)
               </button>
             </div>

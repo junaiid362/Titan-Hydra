@@ -6,7 +6,7 @@ import { Gift, ShieldCheck, Truck } from "lucide-react";
 const ANNOUNCEMENTS = [
   {
     icon: Gift,
-    text: "FLASH OFFER: Buy Any Water Bottle & Receive a Complimentary TITAN HYDRA Tea Cup (Rs. 0)",
+    text: "FLASH OFFER: Buy Any Water Bottle & Get a Complimentary TITAN HYDRA Tea Cup (Rs. 0)",
     highlight: true,
   },
   {
@@ -16,7 +16,7 @@ const ANNOUNCEMENTS = [
   },
   {
     icon: Truck,
-    text: "COMPLIMENTARY CASH ON DELIVERY NATIONWIDE • DIRECT LINE: 0000",
+    text: "FREE CASH ON DELIVERY NATIONWIDE • DIRECT LINE: 0000",
     highlight: false,
   },
 ];
@@ -24,7 +24,7 @@ const ANNOUNCEMENTS = [
 export default function PromoBanner() {
   return (
     <div
-      className="relative z-50 overflow-hidden border-b border-[#F5F2EB]/[0.09] bg-[#0B0B0C]/85 py-2 text-[11px] font-medium tracking-[0.16em] uppercase backdrop-blur-xl"
+      className="relative z-50 overflow-hidden border-b border-white/[0.08] bg-[#08080A]/90 py-2 text-[11px] font-medium tracking-[0.16em] uppercase backdrop-blur-xl"
       role="region"
       aria-label="Flash offer announcement"
     >
@@ -40,19 +40,19 @@ export default function PromoBanner() {
                 >
                   <Icon
                     className={`h-3.5 w-3.5 shrink-0 ${
-                      item.highlight ? "text-[#D4A853]" : "text-[#F5F2EB]/45"
+                      item.highlight ? "text-[#E62429]" : "text-white/45"
                     }`}
                   />
                   <span
                     className={
                       item.highlight
-                        ? "font-semibold text-[#D4A853]"
-                        : "text-[#F5F2EB]/70"
+                        ? "font-semibold text-white"
+                        : "text-white/65"
                     }
                   >
                     {item.text}
                   </span>
-                  <span className="ml-6 text-[#F5F2EB]/20">•</span>
+                  <span className="ml-6 text-white/20">/</span>
                 </span>
               );
             })}
