@@ -86,7 +86,7 @@ export default function QuickViewModal({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="glass-surface-strong relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[2rem] bg-[#0E0E11]/92"
+            className="glass-surface-strong relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-[#0E0E11]/94 sm:rounded-[2rem]"
           >
             <button
               type="button"
@@ -98,7 +98,7 @@ export default function QuickViewModal({
             </button>
 
             <div className="grid grid-cols-1 md:grid-cols-12">
-              <div className="relative flex flex-col items-center justify-center bg-[#101012] p-6 md:col-span-5">
+              <div className="relative flex flex-col items-center justify-center bg-[#101012] p-4 sm:p-6 md:col-span-5">
                 <div className="overflow-hidden rounded-2xl border border-white/[0.08]">
                   <BottlePreview
                     shape={product.bottle_shape}
@@ -118,7 +118,7 @@ export default function QuickViewModal({
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between p-6 sm:p-7 md:col-span-7">
+              <div className="flex flex-col justify-between p-4 sm:p-7 md:col-span-7">
                 <div>
                   <div className="flex items-center gap-2 text-xs text-white/45">
                     <span className="font-semibold tracking-wider text-[#E62429] uppercase">

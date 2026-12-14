@@ -129,23 +129,23 @@ export default function ProductGrid({
   const remainingCount = filteredProducts.length - visibleProducts.length;
 
   return (
-    <section id="catalog" className="relative py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="catalog" className="relative py-14 sm:py-24">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.24em] text-white/60 uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-[#E62429]" />
               Full Catalog • {dataSource === "supabase" ? "Live Store" : "110 Pieces"}
             </span>
-            <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
               Explore All 100 Bottles
             </h2>
-            <p className="mt-1.5 text-sm text-white/55">
+            <p className="mt-1.5 text-xs text-white/55 sm:text-sm">
               Preview all five matte finishes directly on every bottle card.
             </p>
           </div>
 
-          <div className="glass-surface inline-flex items-center gap-2 rounded-full px-4 py-2.5">
+          <div className="glass-surface inline-flex self-start items-center gap-2 rounded-full px-4 py-2 sm:self-auto sm:py-2.5">
             <ArrowUpDown className="h-3.5 w-3.5 text-[#E62429]" />
             <label htmlFor="catalog-sort" className="sr-only">
               Sort products
@@ -172,10 +172,10 @@ export default function ProductGrid({
           </div>
         </div>
 
-        {/* Smoked Glass Filter Bar */}
-        <div className="glass-surface mt-7 flex flex-col justify-between gap-4 rounded-3xl p-4 lg:flex-row lg:items-center">
+        {/* Smoked Glass Filter Bar (horizontal swipe on mobile) */}
+        <div className="glass-surface mt-5 flex flex-col justify-between gap-3 rounded-2xl p-3 sm:mt-7 sm:gap-4 sm:rounded-3xl sm:p-4 lg:flex-row lg:items-center">
           <div
-            className="flex flex-wrap items-center gap-1.5"
+            className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0"
             role="tablist"
             aria-label="Product categories"
           >
@@ -188,7 +188,7 @@ export default function ProductGrid({
                   role="tab"
                   aria-selected={active}
                   onClick={() => onCategoryChange(tab.id)}
-                  className={`rounded-full px-3.5 py-2 text-xs font-medium transition-all ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition-all ${
                     active
                       ? "bg-white font-semibold text-[#08080A]"
                       : "text-white/58 hover:bg-white/[0.07] hover:text-white"
@@ -259,7 +259,7 @@ export default function ProductGrid({
         </div>
 
         {visibleProducts.length > 0 ? (
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
             {visibleProducts.map((product) => (
               <ProductCard
                 key={product.id}

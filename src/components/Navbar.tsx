@@ -53,7 +53,8 @@ export default function Navbar({
 
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const searchWrapRef = useRef<HTMLDivElement>(null);
+  const desktopSearchRef = useRef<HTMLDivElement>(null);
+  const mobileSearchRef = useRef<HTMLDivElement>(null);
 
   const dropdownResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -71,10 +72,10 @@ export default function Navbar({
 
   useEffect(() => {
     const handlePointerDown = (e: MouseEvent) => {
-      if (
-        searchWrapRef.current &&
-        !searchWrapRef.current.contains(e.target as Node)
-      ) {
+      const target = e.target as Node;
+      const inDesktop = desktopSearchRef.current?.contains(target);
+      const inMobile = mobileSearchRef.current?.contains(target);
+      if (!inDesktop && !inMobile) {
         setIsSearchFocused(false);
       }
     };
@@ -110,33 +111,119 @@ export default function Navbar({
 
   const needsFreeCupPick = hasWaterBottle && !freeTeaCup;
 
+  const renderSearchDropdown = () => (
+    <AnimatePresence>
+      {isSearchFocused && searchQuery.trim().length > 0 && (
+        <motion.div
+          initial={{ opacity: 0, y: 8, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 6, scale: 0.98 }}
+          transition={{ duration: 0.16 }}
+          className="glass-surface-strong absolute right-0 left-0 top-full z-50 mt-2 overflow-hidden rounded-2xl bg-[#0D0D10]/96"
+        >
+          {dropdownResults.length > 0 ? (
+            <>
+              <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-2 text-[11px] font-medium tracking-[0.14em] text-white/45 uppercase">
+                <span>Catalog Matches</span>
+                <span className="text-white/80">
+                  {dropdownResults.length} shown
+                </span>
+              </div>
+              <ul className="max-h-[60vh] divide-y divide-white/[0.06] overflow-y-auto">
+                {dropdownResults.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsSearchFocused(false);
+                        onQuickView(item);
+                      }}
+                      className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-white/[0.06]"
+                    >
+                      <div className="flex h-12 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[#101012]">
+                        <BottlePreview
+                          shape={item.bottle_shape}
+                          color={item.defaultColor}
+                          size="sm"
+                          className="h-12 w-10"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-medium text-white">
+                          {item.name}
+                        </p>
+                        <div className="mt-0.5 flex items-center gap-2 text-xs text-white/45">
+                          <span className="truncate">{item.category}</span>
+                          <span>•</span>
+                          <span className="inline-flex items-center gap-1 text-white/75">
+                            <Star className="h-3 w-3 fill-[#E62429] text-[#E62429]" />
+                            {item.rating.toFixed(1)}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <p className="font-display text-sm font-semibold text-white tabular-nums">
+                          Rs. {item.price}
+                        </p>
+                        {item.is_tea_cup && (
+                          <span className="text-[10px] font-medium text-[#E62429]">
+                            Free w/ Bottle
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                onClick={handleViewAllSearchResults}
+                className="flex w-full items-center justify-center border-t border-white/[0.08] bg-white/[0.03] py-2.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#E62429]"
+              >
+                View all results in catalog →
+              </button>
+            </>
+          ) : (
+            <div className="px-4 py-6 text-center text-sm text-white/55">
+              No TITAN HYDRA pieces matched &ldquo;{searchQuery}&rdquo;.
+            </div>
+          )}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+
   return (
-    <header className="glass-nav sticky top-0 z-40">
-      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Flagship Brand Monogram & Wordmark */}
+    <header className="glass-nav sticky top-0 z-40 w-full">
+      {/* Main Row: Mobile-safe compact spacing so it NEVER overflows 320px+ screens */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-3.5 py-3 sm:gap-4 sm:px-6 lg:px-8">
+        {/* Brand Monogram & Wordmark */}
         <a
           href="#top"
-          className="group flex shrink-0 items-center gap-3 focus:outline-none"
+          className="group flex min-w-0 shrink-0 items-center gap-2.5 focus:outline-none sm:gap-3"
           aria-label="Labour Bottles flagship home"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] backdrop-blur-md transition-colors duration-200 group-hover:border-[#E62429]">
-            <svg viewBox="0 0 80 60" className="h-8 w-8" aria-hidden="true">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] backdrop-blur-md transition-colors duration-200 group-hover:border-[#E62429] sm:h-10 sm:w-10">
+            <svg viewBox="0 0 80 60" className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true">
               <TitanHydraCrest cx={40} cy={32} scale={1.04} />
             </svg>
           </div>
           <div className="leading-none">
-            <span className="font-display flex items-center gap-1.5 text-sm font-bold tracking-[0.2em] text-white uppercase sm:text-base">
+            <span className="font-display flex items-center gap-1.5 text-[13px] font-bold tracking-[0.14em] text-white uppercase sm:text-base sm:tracking-[0.2em]">
               Labour Bottles
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#E62429]" />
+              <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#E62429]" />
             </span>
-            <span className="mt-1 block text-[9px] font-medium tracking-[0.28em] text-white/45 uppercase">
+            <span className="mt-1 block text-[8px] font-medium tracking-[0.22em] text-white/45 uppercase sm:text-[9px] sm:tracking-[0.28em]">
               TITAN HYDRA Flagship
             </span>
           </div>
         </a>
 
-        {/* Smoked Glass Search Bar */}
-        <div ref={searchWrapRef} className="relative mx-auto flex-1 max-w-xl">
+        {/* Desktop Search Bar (hidden on mobile; mobile gets full-width row below!) */}
+        <div
+          ref={desktopSearchRef}
+          className="relative mx-auto hidden min-w-0 flex-1 max-w-xl md:block"
+        >
           <div
             className={`flex items-center rounded-full border bg-white/[0.05] px-4 py-2.5 backdrop-blur-xl transition-all duration-200 ${
               isSearchFocused
@@ -152,7 +239,7 @@ export default function Navbar({
               onFocus={() => setIsSearchFocused(true)}
               placeholder="Search Stanley-Style, Gym, Kids, Home bottles or Tea Cups..."
               aria-label="Search products"
-              className="w-full bg-transparent text-sm text-white placeholder-white/38 focus:outline-none"
+              className="min-w-0 w-full bg-transparent text-sm text-white placeholder-white/38 focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -165,90 +252,11 @@ export default function Navbar({
               </button>
             )}
           </div>
-
-          <AnimatePresence>
-            {isSearchFocused && searchQuery.trim().length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                transition={{ duration: 0.16 }}
-                className="glass-surface-strong absolute right-0 left-0 top-full z-50 mt-2.5 overflow-hidden rounded-2xl bg-[#0D0D10]/94"
-              >
-                {dropdownResults.length > 0 ? (
-                  <>
-                    <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-2.5 text-[11px] font-medium tracking-[0.14em] text-white/45 uppercase">
-                      <span>Catalog Matches</span>
-                      <span className="text-white/80">
-                        {dropdownResults.length} shown
-                      </span>
-                    </div>
-                    <ul className="divide-y divide-white/[0.06]">
-                      {dropdownResults.map((item) => (
-                        <li key={item.id}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setIsSearchFocused(false);
-                              onQuickView(item);
-                            }}
-                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-white/[0.06]"
-                          >
-                            <div className="flex h-12 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[#101012]">
-                              <BottlePreview
-                                shape={item.bottle_shape}
-                                color={item.defaultColor}
-                                size="sm"
-                                className="h-12 w-10"
-                              />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <p className="truncate text-sm font-medium text-white">
-                                {item.name}
-                              </p>
-                              <div className="mt-0.5 flex items-center gap-2 text-xs text-white/45">
-                                <span>{item.category}</span>
-                                <span>•</span>
-                                <span className="inline-flex items-center gap-1 text-white/75">
-                                  <Star className="h-3 w-3 fill-[#E62429] text-[#E62429]" />
-                                  {item.rating.toFixed(1)}
-                                </span>
-                              </div>
-                            </div>
-                            <div className="shrink-0 text-right">
-                              <p className="font-display text-sm font-semibold text-white tabular-nums">
-                                Rs. {item.price}
-                              </p>
-                              {item.is_tea_cup && (
-                                <span className="text-[10px] font-medium text-[#E62429]">
-                                  Free w/ Bottle
-                                </span>
-                              )}
-                            </div>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                    <button
-                      type="button"
-                      onClick={handleViewAllSearchResults}
-                      className="flex w-full items-center justify-center border-t border-white/[0.08] bg-white/[0.03] py-2.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#E62429]"
-                    >
-                      View all results in catalog →
-                    </button>
-                  </>
-                ) : (
-                  <div className="px-4 py-6 text-center text-sm text-white/55">
-                    No TITAN HYDRA pieces matched &ldquo;{searchQuery}&rdquo;.
-                  </div>
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {renderSearchDropdown()}
         </div>
 
         {/* Right Actions */}
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={handleContactClick}
@@ -264,7 +272,7 @@ export default function Navbar({
             whileTap={{ scale: 0.96 }}
             onClick={() => setIsCartOpen(true)}
             aria-label="Open shopping bag"
-            className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold backdrop-blur-xl transition-all ${
+            className={`relative inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold backdrop-blur-xl transition-all sm:gap-2 sm:px-4 ${
               needsFreeCupPick
                 ? "border-[#E62429] bg-[#E62429]/15 text-white"
                 : "border-white/16 bg-white/[0.06] text-white hover:border-white/40 hover:bg-white/[0.1]"
@@ -306,7 +314,43 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Category Strip */}
+      {/* Dedicated Full-Width Mobile Search Row (16px input text prevents iOS auto-zoom!) */}
+      <div
+        ref={mobileSearchRef}
+        className="relative border-t border-white/[0.06] px-3.5 py-2.5 md:hidden"
+      >
+        <div
+          className={`flex items-center rounded-full border bg-white/[0.05] px-3.5 py-2 backdrop-blur-xl transition-all ${
+            isSearchFocused
+              ? "border-white/45 bg-white/[0.08]"
+              : "border-white/12"
+          }`}
+        >
+          <Search className="mr-2 h-4 w-4 shrink-0 text-white/45" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            onFocus={() => setIsSearchFocused(true)}
+            placeholder="Search 100 bottles, Stanley, Kids, Gym..."
+            aria-label="Search products"
+            className="min-w-0 w-full bg-transparent text-base text-white placeholder-white/40 focus:outline-none"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => onSearchChange("")}
+              aria-label="Clear search"
+              className="ml-2 rounded-full p-1 text-white/50 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+        {renderSearchDropdown()}
+      </div>
+
+      {/* Desktop Category Strip */}
       <nav
         aria-label="Category quick links"
         className="hidden border-t border-white/[0.06] bg-white/[0.015] md:block"
@@ -344,7 +388,7 @@ export default function Navbar({
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -352,18 +396,18 @@ export default function Navbar({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-white/[0.08] bg-[#08080A]/92 backdrop-blur-2xl md:hidden"
+            className="overflow-hidden border-t border-white/[0.08] bg-[#08080A]/96 backdrop-blur-2xl md:hidden"
           >
-            <div className="grid grid-cols-2 gap-2 p-4">
+            <div className="grid grid-cols-2 gap-2 p-3.5">
               {QUICK_LINKS.map((link) => (
                 <button
                   key={link.category}
                   type="button"
                   onClick={() => handleCategoryClick(link.category)}
-                  className={`rounded-xl border px-3 py-2 text-left text-xs font-medium ${
+                  className={`rounded-xl border px-3 py-2.5 text-left text-xs font-medium ${
                     activeCategory === link.category
                       ? "border-white bg-white font-semibold text-[#08080A]"
-                      : "border-white/10 bg-white/[0.04] text-white/75"
+                      : "border-white/10 bg-white/[0.04] text-white/80"
                   }`}
                 >
                   {link.label}

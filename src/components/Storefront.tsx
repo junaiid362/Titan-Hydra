@@ -60,7 +60,7 @@ export default function Storefront({ products, dataSource }: StorefrontProps) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip">
       <PromoBanner />
 
       <Navbar

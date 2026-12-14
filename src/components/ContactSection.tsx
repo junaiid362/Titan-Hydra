@@ -72,11 +72,11 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <section id="contact" className="relative py-14 sm:py-24">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">
           {/* Showroom Contact Card */}
-          <div className="glass-surface flex flex-col justify-between rounded-3xl p-7 sm:p-9 lg:col-span-5">
+          <div className="glass-surface flex flex-col justify-between rounded-2xl p-5 sm:rounded-3xl sm:p-9 lg:col-span-5">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-white/80 uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#E62429]" />
@@ -137,7 +137,7 @@ export default function ContactSection() {
           </div>
 
           {/* Contact Form */}
-          <div className="glass-surface rounded-3xl p-7 sm:p-9 lg:col-span-7">
+          <div className="glass-surface rounded-2xl p-5 sm:rounded-3xl sm:p-9 lg:col-span-7">
             <h3 className="font-display text-2xl font-bold tracking-tight text-white">
               Send an Inquiry
             </h3>
@@ -161,7 +161,7 @@ export default function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Full name"
-                    className="w-full rounded-xl border border-white/14 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-white/30 backdrop-blur-md transition-colors focus:border-white/55 focus:bg-white/[0.06] focus:outline-none"
+                    className="w-full rounded-xl border border-white/14 bg-white/[0.04] px-4 py-3 text-base text-white placeholder-white/30 backdrop-blur-md transition-colors focus:border-white/55 focus:bg-white/[0.06] focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -180,7 +180,7 @@ export default function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-white/14 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-white/30 backdrop-blur-md transition-colors focus:border-white/55 focus:bg-white/[0.06] focus:outline-none"
+                    className="w-full rounded-xl border border-white/14 bg-white/[0.04] px-4 py-3 text-base text-white placeholder-white/30 backdrop-blur-md transition-colors focus:border-white/55 focus:bg-white/[0.06] focus:outline-none sm:text-sm"
                   />
                 </div>
               </div>
@@ -200,7 +200,7 @@ export default function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell us about your order or inquiry..."
-                  className="w-full resize-none rounded-xl border border-white/14 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-white/30 backdrop-blur-md transition-colors focus:border-white/55 focus:bg-white/[0.06] focus:outline-none"
+                  className="w-full resize-none rounded-xl border border-white/14 bg-white/[0.04] px-4 py-3 text-base text-white placeholder-white/30 backdrop-blur-md transition-colors focus:border-white/55 focus:bg-white/[0.06] focus:outline-none sm:text-sm"
                 />
               </div>
 

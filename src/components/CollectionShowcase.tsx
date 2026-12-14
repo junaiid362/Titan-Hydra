@@ -98,9 +98,9 @@ export default function CollectionShowcase({
   return (
     <section
       aria-label="Shop by collection"
-      className="relative border-b border-white/[0.08] py-16 sm:py-20"
+      className="relative border-b border-white/[0.08] py-12 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.24em] text-white/60 uppercase">
@@ -117,7 +117,7 @@ export default function CollectionShowcase({
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-4">
           {COLLECTIONS.map((col) => (
             <motion.button
               key={col.num}
@@ -125,13 +125,13 @@ export default function CollectionShowcase({
               whileHover={{ y: -5 }}
               transition={{ type: "spring", stiffness: 300, damping: 24 }}
               onClick={() => handleSelect(col.category)}
-              className="glass-surface group flex flex-col overflow-hidden rounded-3xl p-3 text-left transition-all duration-300 hover:border-white/30"
+              className="glass-surface group flex min-w-0 flex-col overflow-hidden rounded-2xl p-2 text-left transition-all duration-300 hover:border-white/30 sm:rounded-3xl sm:p-3"
             >
-              <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-2xl border border-white/[0.07] bg-[#101012]">
-                <span className="absolute top-3 left-3 z-20 rounded-full border border-white/15 bg-[#08080A]/70 px-2.5 py-1 text-[10px] font-semibold tracking-widest text-white/90 backdrop-blur-md">
+              <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-xl border border-white/[0.07] bg-[#101012] sm:rounded-2xl">
+                <span className="absolute top-2 left-2 z-20 rounded-full border border-white/15 bg-[#08080A]/75 px-2 py-0.5 text-[9px] font-semibold tracking-wider text-white/90 backdrop-blur-md sm:top-3 sm:left-3 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-widest">
                   <span className="text-[#E62429]">{col.num}</span> • {col.count}
                 </span>
-                <span className="absolute top-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#08080A]/70 text-white/75 backdrop-blur-md transition-colors group-hover:border-[#E62429] group-hover:bg-[#E62429] group-hover:text-white">
+                <span className="absolute top-2 right-2 z-20 hidden h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-[#08080A]/70 text-white/75 backdrop-blur-md transition-colors group-hover:border-[#E62429] group-hover:bg-[#E62429] group-hover:text-white sm:top-3 sm:right-3 sm:flex sm:h-8 sm:w-8">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
                 <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-105">
@@ -143,17 +143,17 @@ export default function CollectionShowcase({
                 </div>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between px-2 pt-4 pb-2">
+              <div className="flex flex-1 flex-col justify-between px-1 pt-2.5 pb-1 sm:px-2 sm:pt-4 sm:pb-2">
                 <div>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-display text-base font-bold text-white transition-colors group-hover:text-[#E62429]">
+                  <div className="flex flex-wrap items-baseline justify-between gap-1">
+                    <h3 className="font-display text-xs font-bold text-white transition-colors group-hover:text-[#E62429] sm:text-base">
                       {col.title}
                     </h3>
-                    <span className="font-display text-sm font-bold text-white tabular-nums">
+                    <span className="font-display text-xs font-bold text-white tabular-nums sm:text-sm">
                       {col.price}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-white/50">
+                  <p className="mt-1 hidden text-xs leading-relaxed text-white/50 sm:block sm:mt-1.5">
                     {col.subtitle}
                   </p>
                 </div>
@@ -163,22 +163,22 @@ export default function CollectionShowcase({
         </div>
 
         {/* Frosted Glass Brand Pillars Ribbon */}
-        <div className="glass-surface mt-8 grid grid-cols-1 gap-4 rounded-3xl p-5 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-white/[0.08]">
+        <div className="glass-surface mt-6 grid grid-cols-2 gap-3.5 rounded-2xl p-4 sm:mt-8 sm:gap-4 sm:rounded-3xl sm:p-5 lg:grid-cols-4 lg:divide-x lg:divide-white/[0.08]">
           {PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={pillar.title}
-                className="flex items-center gap-3.5 lg:px-4 first:lg:pl-1"
+                className="flex min-w-0 items-start gap-2.5 sm:items-center sm:gap-3.5 lg:px-4 first:lg:pl-1"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.05] text-[#E62429]">
-                  <Icon className="h-4 w-4" />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-white/[0.05] text-[#E62429] sm:h-10 sm:w-10 sm:rounded-xl">
+                  <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </div>
-                <div>
-                  <p className="text-xs font-semibold text-white">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold leading-tight text-white sm:text-xs">
                     {pillar.title}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-white/48">
+                  <p className="mt-0.5 text-[10px] leading-snug text-white/48 sm:text-[11px]">
                     {pillar.detail}
                   </p>
                 </div>

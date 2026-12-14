@@ -24,7 +24,7 @@ const ANNOUNCEMENTS = [
 export default function PromoBanner() {
   return (
     <div
-      className="relative z-50 overflow-hidden border-b border-white/[0.08] bg-[#08080A]/90 py-2 text-[11px] font-medium tracking-[0.16em] uppercase backdrop-blur-xl"
+      className="relative z-50 w-full max-w-full overflow-x-clip border-b border-white/[0.08] bg-[#08080A]/90 py-2 text-[10px] font-medium tracking-[0.14em] uppercase backdrop-blur-xl sm:text-[11px] sm:tracking-[0.16em]"
       role="region"
       aria-label="Flash offer announcement"
     >

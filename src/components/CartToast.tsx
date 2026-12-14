@@ -11,7 +11,7 @@ export default function CartToast() {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed right-5 bottom-5 z-50 flex max-w-sm flex-col items-end"
+      className="pointer-events-none fixed inset-x-3 bottom-3 z-50 flex flex-col items-end sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-sm"
     >
       <AnimatePresence>
         {toast && (

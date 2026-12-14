@@ -36,14 +36,27 @@ html {
   scroll-behavior: smooth;
   background-color: var(--brand-obsidian);
   color: var(--brand-white);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   background-color: var(--brand-obsidian);
   color: var(--brand-white);
   font-family: var(--font-body);
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Hide scrollbar on horizontal mobile category pill strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .font-display {

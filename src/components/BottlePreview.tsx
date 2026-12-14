@@ -21,8 +21,8 @@ interface BottlePreviewProps {
 const SIZE_CLASSES: Record<NonNullable<BottlePreviewProps["size"]>, string> = {
   sm: "w-14 h-16",
   md: "w-full h-full",
-  lg: "w-64 h-80 sm:w-72 sm:h-[360px]",
-  hero: "w-72 h-[370px] sm:w-80 sm:h-[420px] lg:w-[370px] lg:h-[465px]",
+  lg: "w-48 h-60 sm:w-64 sm:h-80 md:w-72 md:h-[360px]",
+  hero: "w-full max-w-[280px] aspect-[3/3.75] sm:max-w-[330px] lg:max-w-[375px]",
 };
 
 export function getBottleImageSrc(

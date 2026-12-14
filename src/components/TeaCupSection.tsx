@@ -27,10 +27,10 @@ export default function TeaCupSection({
   return (
     <section
       id="tea-cups"
-      className="relative border-y border-white/[0.08] py-20 sm:py-24"
+      className="relative border-y border-white/[0.08] py-14 sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="glass-surface-strong flex flex-col items-start justify-between gap-6 rounded-3xl p-6 sm:p-8 md:flex-row md:items-center">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+        <div className="glass-surface-strong flex flex-col items-start justify-between gap-5 rounded-2xl p-5 sm:gap-6 sm:rounded-3xl sm:p-8 md:flex-row md:items-center">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-[#E62429]/45 bg-[#E62429]/15 px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-white uppercase">
               <Gift className="h-3.5 w-3.5 text-[#E62429]" />
@@ -72,7 +72,7 @@ export default function TeaCupSection({
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
           {teaCups.map((cup) => {
             const isClaimed = hasWaterBottle && freeTeaCup?.id === cup.id;
 
@@ -81,7 +81,7 @@ export default function TeaCupSection({
                 key={cup.id}
                 whileHover={{ y: -4 }}
                 transition={{ type: "spring", stiffness: 300, damping: 24 }}
-                className={`group flex flex-col overflow-hidden rounded-3xl p-3 transition-all ${
+                className={`group flex min-w-0 flex-col overflow-hidden rounded-2xl p-2 transition-all sm:rounded-3xl sm:p-3 ${
                   isClaimed
                     ? "glass-accent"
                     : "glass-surface hover:border-white/30"

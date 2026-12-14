@@ -222,7 +222,7 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex h-full w-full max-w-md flex-col border-l border-white/15 bg-[#0C0C0F]/86 shadow-[-24px_0_70px_rgba(0,0,0,0.85)] backdrop-blur-3xl"
+            className="relative flex h-[100dvh] w-full max-w-md flex-col border-l border-white/15 bg-[#0C0C0F]/92 shadow-[-24px_0_70px_rgba(0,0,0,0.85)] backdrop-blur-3xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
@@ -594,7 +594,7 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Full name"
-                      className="w-full rounded-xl border border-white/14 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:border-white/60 focus:outline-none"
+                      className="w-full rounded-xl border border-white/14 bg-white/[0.04] px-3.5 py-2.5 text-base text-white placeholder-white/30 focus:border-white/60 focus:outline-none sm:text-sm"
                     />
                   </div>
 
@@ -613,7 +613,7 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="0300-1234567"
-                      className="w-full rounded-xl border border-white/14 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:border-white/60 focus:outline-none"
+                      className="w-full rounded-xl border border-white/14 bg-white/[0.04] px-3.5 py-2.5 text-base text-white placeholder-white/30 focus:border-white/60 focus:outline-none sm:text-sm"
                     />
                   </div>
 
@@ -632,7 +632,7 @@ export default function CartDrawer({ teaCups }: CartDrawerProps) {
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="House / Street, Area, City"
-                      className="w-full resize-none rounded-xl border border-white/14 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:border-white/60 focus:outline-none"
+                      className="w-full resize-none rounded-xl border border-white/14 bg-white/[0.04] px-3.5 py-2.5 text-base text-white placeholder-white/30 focus:border-white/60 focus:outline-none sm:text-sm"
                     />
                   </div>
 
